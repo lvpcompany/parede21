@@ -1,6 +1,6 @@
 :root{--bg:#16081d;--bg2:#240d30;--cream:#fff6f0;--coral:#ff5a45;--gold:#ffb457;--lilac:#d9b8e8;--muted:#c9b3cf;--font:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;--cond:"Barlow Condensed","Roboto Condensed","Arial Narrow",Impact,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:80px}
+html{scroll-behavior:smooth;scroll-padding-top:80px;overflow-x:clip}
 body{background:var(--bg);color:var(--cream);font:400 17px/1.6 var(--font);overflow-x:hidden}
 img{max-width:100%;display:block;height:auto}
 a{color:inherit}
