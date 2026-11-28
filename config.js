@@ -1,1 +1,1 @@
-window.P21={"pixelId": "", "checkout": ""};
+window.P21={"pixelId": "", "checkout": "https://pay.cakto.com.br/gtneyxn"};
