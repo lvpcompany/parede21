@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quiz · Parede 21 · Pilates na Parede em 21 dias</title>
+<meta name="description" content="Responda ao quiz e veja como usar o programa de 21 dias de pilates na parede na sua rotina.">
+<meta name="theme-color" content="#16081d">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23ff5a45'/><text x='16' y='23' font-size='18' font-family='Arial' font-weight='900' text-anchor='middle' fill='white'>21</text></svg>">
+<link rel="stylesheet" href="style.css">
+<style>
+.q{width:min(620px,100% - 32px);margin:0 auto;padding:18px 0 60px;min-height:100svh;display:flex;flex-direction:column;position:relative;z-index:1}
+.qtop{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;gap:8px}
+.back{width:44px;height:44px;border-radius:50%;border:1px solid #ffffff2e;background:#ffffff0d;color:var(--cream);font-size:1.3rem;cursor:pointer}
+.back[disabled]{visibility:hidden}
+.qtop .logo{justify-content:center}
+.prog{height:8px;border-radius:9px;background:#ffffff17;margin:14px 0 28px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,var(--coral),var(--gold));transition:width .35s}
+.screen{animation:rise .35s ease both;text-align:center}
+.screen h1{font-size:clamp(2.1rem,8vw,3.3rem);margin-bottom:12px}
+.screen h1:focus{outline:none}
+.sub{color:var(--muted);margin-bottom:22px}
+.opts{display:grid;gap:12px;text-align:left}
+.opts.two{grid-template-columns:1fr 1fr}
+.opt{font:600 1.04rem/1.35 var(--font);color:var(--cream);background:linear-gradient(150deg,#ffffff17,#ffffff08);border:1.5px solid #ffffff24;border-radius:18px;padding:17px 18px;display:flex;align-items:center;gap:14px;cursor:pointer;transition:transform .15s,border-color .15s,background .15s;text-align:left;width:100%}
+.opt:hover{border-color:var(--gold);transform:translateY(-2px)}
+.opt .ic{font-size:1.5rem;width:30px;text-align:center;flex:none}
+.opts.two .opt{flex-direction:column;justify-content:center;text-align:center;min-height:130px}
+.opts.two .ic{font:900 2.8rem/1 var(--cond);width:auto;color:var(--gold)}
+.opt[aria-pressed="true"]{background:linear-gradient(100deg,#ff3d2e,#ff7a3d);border-color:#ffb457}
+.opts.two .opt[aria-pressed="true"] .ic{color:#fff}
+.go{border:0;cursor:pointer;font:800 1.08rem var(--font);width:100%;margin-top:22px}
+.go[disabled]{opacity:.4;cursor:not-allowed;animation:none}
+.go[disabled]:after{display:none}
+.art{border-radius:24px;margin:0 auto 22px;width:100%;max-height:300px;object-fit:cover;object-position:75% center}
+.facts{list-style:none;display:grid;gap:10px;text-align:left}
+.facts li{background:#ffffff0d;border-left:3px solid var(--coral);border-radius:0 14px 14px 0;padding:12px 16px}
+.range output{display:block;font:900 4.4rem/1 var(--cond);color:var(--gold);margin:14px 0}
+.range input{width:100%;accent-color:#ff5a45;height:34px}
+.name{width:100%;font:600 1.1rem var(--font);padding:17px 18px;border-radius:16px;border:1.5px solid #ffffff3a;background:#ffffff10;color:var(--cream)}
+.link{background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;margin-top:16px;font:inherit}
+.load{height:14px;border-radius:9px;background:#ffffff17;overflow:hidden;margin:26px 0}
+.load i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--coral),var(--gold));transform-origin:left;animation:fill 3.2s ease forwards}
+@keyframes fill{from{transform:scaleX(0)}}
+#result{display:none;text-align:center}
+#result h1{font-size:clamp(2.2rem,8vw,3.6rem)}
+.card{text-align:left;margin-top:20px;padding:22px}
+.card ul{padding-left:20px}.card li{margin:6px 0}
+.card.warn{border-color:var(--gold)}
+.card img{border-radius:18px;margin:0 auto 14px;max-width:320px;width:100%}
+.price b{display:block}
+#result .btn.big{margin:8px auto 0}
+footer.qfoot{margin-top:auto;padding:34px 0 0;background:none;border:0;text-align:center;font-size:.76rem;color:var(--muted)}
+@media(max-width:420px){.opt{font-size:.98rem;padding:15px}}
+</style>
+<script src="config.js"></script>
+<script src="pixel.js"></script>
+</head>
+<body data-page="quiz">
+<main class="q">
+  <div class="qtop"><button class="back" id="back" type="button" aria-label="Voltar" disabled>‹</button><span class="logo"><b>PAREDE</b><i>21</i></span><span></span></div>
+  <div class="prog" role="progressbar" aria-label="Progresso do quiz" aria-valuemin="0" aria-valuemax="100" id="prog"><i></i></div>
+  <div id="stage"></div>
+  <section id="result" class="screen">
+    <p class="kicker">Seu resumo</p>
+    <h1 id="r-title" tabindex="-1">Seu dia 1 está pronto para começar</h1>
+    <p class="sub">O programa é o mesmo para todas as alunas. Abaixo, como encaixar ele no que você respondeu.</p>
+    <div class="glass card"><h3>Suas respostas</h3><ul id="r-answers"></ul></div>
+    <div class="glass card"><h3>Como usar no seu caso</h3><ul id="r-tips"></ul></div>
+    <div class="glass card warn" id="r-warn" hidden><h3>Antes de treinar</h3><p>Você marcou uma região sensível. Converse com médico ou fisioterapeuta antes de começar, use a versão mais fácil e pare se sentir dor.</p></div>
+    <div class="glass card" id="r-imc" hidden></div>
+    <div class="glass card">
+      <img src="img/capa-principal.webp" alt="Capa do programa Parede 21" width="900" height="900">
+      <h3>Parede 21 · Pilates na Parede em 21 Dias</h3>
+      <ul><li>21 dias com o roteiro pronto, em PDF ilustrado</li><li>18 exercícios, cada um com versão fácil e avançada</li><li>Semana 1: cerca de 12 min · Semana 2: 15 min · Semana 3: 18 a 20 min</li><li>Aquecimento, respiração e calendário de constância</li></ul>
+    </div>
+    <p class="price"><small>pagamento único</small><b>R$ 67</b><small>cartão ou Pix · acesso por e-mail após a aprovação</small></p>
+    <a class="btn big" data-checkout href="https://pay.cakto.com.br/gtneyxn">QUERO COMEÇAR MEU DIA 1</a>
+    <p class="safe">🔒 Pagamento processado pela Cakto · 7 dias de garantia</p>
+    <p style="margin-top:20px"><a id="full" href="./">Ver todos os detalhes do programa</a></p>
+  </section>
+  <footer class="qfoot">
+    <p>LVP Company · <a href="termos.html">Termos de uso</a> · <a href="privacidade.html">Privacidade</a></p>
+    <p>Suas respostas ficam apenas neste aparelho e não são enviadas. Material educativo; não substitui orientação profissional. Resultados variam. Imagens geradas por inteligência artificial. Sem afiliação à Meta.</p>
+  </footer>
+</main>
+<script>
+(() => {
+  const S = [
+    { id:'idade', t:'Qual é a sua faixa de idade?', s:'Toque em uma opção para avançar', two:true, o:[['18+','18 a 29 anos'],['30+','30 a 39 anos'],['40+','40 a 49 anos'],['50+','50 anos ou mais']] },
+    { info:true, t:'Um plano pronto para a sua parede', img:'img/hero.webp', f:['Em casa, sem academia e sem aparelho','Sem saltos, com versão mais fácil em todos os exercícios','Cada um dos 21 dias já vem definido'] },
+    { id:'exp', t:'Você já fez pilates na parede?', o:[['✅','Sim, já fiz'],['🌱','Não, nunca fiz']] },
+    { id:'objetivo', t:'Qual é o seu principal objetivo?', o:[['⚖️','Perder peso'],['💪','Ganhar força'],['🤸','Ganhar flexibilidade'],['🧘','Reduzir o estresse'],['🧍','Melhorar a postura']] },
+    { info:true, t:'Boa escolha. Agora, com pé no chão', f:['O pilates na parede trabalha força, controle e constância','A perda de peso depende também de alimentação, sono e rotina','Nenhum número de quilos é prometido aqui'] },
+    { id:'fisico', t:'Como você descreveria o seu físico hoje?', o:[['▫️','Magro'],['◽','Médio'],['◻️','Maior'],['⬜','Com excesso de peso']] },
+    { id:'sentir', t:'Como você quer se sentir ao final dos 21 dias?', o:[['⚡','Com mais disposição'],['🔥','Com o corpo mais firme'],['🙂','Mais confiante'],['📅','Com uma rotina que se mantém']] },
+    { id:'peso_hist', t:'Como o seu peso costuma mudar?', o:[['📈','Ganho com facilidade e custo a perder'],['↕️','Ganho e perco com facilidade'],['➖','Quase não muda']] },
+    { id:'foco', t:'Quais regiões você quer focar?', s:'Escolha uma ou mais', multi:true, o:[['🎯','Barriga e core'],['🍑','Glúteos'],['🦵','Pernas'],['💪','Braços e peito'],['🧍','Costas e postura']] },
+    { id:'sensivel', t:'Alguma região é sensível?', s:'Escolha todas que se aplicam', multi:true, o:[['🔻','Lombar'],['🦵','Joelhos'],['🤲','Ombros ou punhos'],['🩺','Gravidez, pós-parto ou condição de saúde'],['❌','Nenhuma']] },
+    { id:'escada', t:'Como você fica depois de subir um lance de escadas?', o:[['🥵','Tão sem fôlego que mal falo'],['😐','Um pouco sem fôlego'],['🙂','Fico bem'],['🚀','Subo vários lances tranquila']] },
+    { id:'freq', t:'Com que frequência você se exercita?', o:[['😎','Quase todos os dias'],['💪','Algumas vezes por semana'],['🙂','Algumas vezes por mês'],['🛋️','Nunca ou quase nunca']] },
+    { id:'dia', t:'Como é o seu dia típico?', o:[['🪑','Passo a maior parte sentada'],['🚶','Faço pausas ativas'],['🏃','Fico em pé ou em movimento o dia todo']] },
+    { id:'travou', t:'O que mais atrapalhou você até aqui?', s:'Escolha todas que se aplicam', multi:true, o:[['⏰','Falta de tempo'],['💸','Custo da academia'],['🧭','Não saber o que fazer'],['😮‍💨','Cansaço ou estresse'],['🔁','Começar e parar']] },
+    { id:'tempo', t:'Quanto tempo você consegue separar por dia?', o:[['🕐','Cerca de 10 minutos'],['🕒','Cerca de 15 minutos'],['🕕','20 minutos ou mais']] },
+    { id:'altura', t:'Qual é a sua altura?', s:'Arraste para ajustar. Opcional.', range:[140,200,165,'cm'] },
+    { id:'peso', t:'Qual é o seu peso atual?', s:'Arraste para ajustar. Opcional.', range:[40,160,70,'kg'] },
+    { id:'quando', t:'Quando você quer fazer o dia 1?', o:[['🔥','Hoje'],['🌅','Amanhã'],['🗓️','Na próxima segunda']] },
+    { id:'nome', t:'Como podemos chamar você?', s:'Opcional. O nome não sai do seu aparelho.', name:true },
+    { load:true, t:'Montando o seu resumo…' }
+  ];
+  const A = {}, $ = s => document.querySelector(s), stage = $('#stage'), back = $('#back'), prog = $('#prog');
+  let i = 0, started = false, timer;
+  const ev = n => { if (window.fbq) fbq('trackCustom', n); }; // sem respostas no Pixel
+  const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+  const progress = p => { prog.querySelector('i').style.width = p + '%'; prog.setAttribute('aria-valuenow', Math.round(p)); };
+  const next = () => { clearTimeout(timer); i++; render(); };
+  const button = (label, fn) => { const b = el('button', 'btn big go', label); b.type = 'button'; b.onclick = fn; return b; };
+
+  function render() {
+    scrollTo(0, 0);
+    back.disabled = i === 0 || i >= S.length;
+    if (i >= S.length) return result();
+    const q = S[i], box = el('section', 'screen'), h = el('h1', '', q.t);
+    h.tabIndex = -1; progress(i / S.length * 100); stage.replaceChildren(box);
+    if (q.img) { const im = el('img', 'art'); im.src = q.img; im.alt = 'Mulher praticando pilates na parede'; box.append(im); }
+    box.append(h); if (q.s) box.append(el('p', 'sub', q.s));
+    if (q.info) { const u = el('ul', 'facts'); q.f.forEach(t => u.append(el('li', '', t))); box.append(u, button('Continuar', next)); }
+    else if (q.o) {
+      const list = el('div', 'opts' + (q.two ? ' two' : '')), go = q.multi ? button('Continuar', next) : null;
+      q.o.forEach(([icon, label]) => {
+        const b = el('button', 'opt'); b.type = 'button';
+        const ic = el('span', 'ic', icon); ic.setAttribute('aria-hidden', 'true'); b.append(ic, el('span', '', label));
+        const sel = () => q.multi ? (A[q.id] || []).includes(label) : A[q.id] === label;
+        b.dataset.v = label; b.setAttribute('aria-pressed', sel());
+        b.onclick = () => {
+          if (!started) { started = true; ev('QuizInicio'); }
+          if (!q.multi) { A[q.id] = label; b.setAttribute('aria-pressed', true); list.style.pointerEvents = 'none'; timer = setTimeout(next, 220); return; }
+          let v = A[q.id] || [];
+          if (v.includes(label)) v = v.filter(x => x !== label);
+          else v = label === 'Nenhuma' ? [label] : v.filter(x => x !== 'Nenhuma').concat(label);
+          A[q.id] = v; [...list.children].forEach(c => c.setAttribute('aria-pressed', v.includes(c.dataset.v))); go.disabled = !v.length;
+        };
+        list.append(b);
+      });
+      box.append(list); if (go) { go.disabled = !(A[q.id] || []).length; box.append(go); }
+    } else if (q.range) {
+      const [min, max, def, un] = q.range, w = el('div', 'range'), out = el('output'), r = el('input');
+      r.type = 'range'; r.min = min; r.max = max; r.value = A[q.id] || def; r.setAttribute('aria-label', q.t);
+      const show = () => out.textContent = r.value + ' ' + un; r.oninput = show; show(); w.append(out, r);
+      const skip = el('button', 'link', 'Prefiro não informar'); skip.type = 'button'; skip.onclick = () => { delete A[q.id]; next(); };
+      box.append(w, button('Continuar', () => { A[q.id] = +r.value; next(); }), skip);
+    } else if (q.name) {
+      const f = el('input', 'name'); f.maxLength = 30; f.placeholder = 'Seu primeiro nome'; f.autocomplete = 'off'; f.value = A.nome || ''; f.setAttribute('aria-label', q.t);
+      const done = () => { A.nome = f.value.trim(); next(); };
+      f.onkeydown = e => { if (e.key === 'Enter') done(); };
+      box.append(f, button('Ver meu resumo', done));
+    } else if (q.load) {
+      back.disabled = true;
+      const bar = el('div', 'load'); bar.append(el('i'));
+      const u = el('ul', 'facts'); ['Organizando suas respostas', 'Conferindo as semanas do programa', 'Separando as orientações de uso'].forEach(t => u.append(el('li', '', t)));
+      box.append(bar, u); timer = setTimeout(next, 3300);
+    }
+    if (i > 0) h.focus({ preventScroll: true });
+  }
+
+  function result() {
+    progress(100); stage.replaceChildren(); $('#result').style.display = 'block';
+    if (A.nome) $('#r-title').textContent = A.nome + ', seu dia 1 está pronto para começar';
+    const add = (sel, t) => $(sel).append(el('li', '', t));
+    const row = (label, v) => { if (v && v.length) add('#r-answers', label + ': ' + [].concat(v).join(', ')); };
+    row('Objetivo', A.objetivo); row('Quer se sentir', A.sentir && A.sentir.toLowerCase()); row('Foco', A.foco); row('Tempo por dia', A.tempo); row('Dia 1', A.quando);
+    const beginner = A.exp === 'Não, nunca fiz' || A.freq === 'Nunca ou quase nunca' || A.escada === 'Tão sem fôlego que mal falo';
+    add('#r-tips', beginner ? 'Comece pela versão mais fácil de cada exercício e descanse quando precisar.' : 'Use a versão padrão e passe para a avançada quando a técnica estiver firme.');
+    add('#r-tips', A.tempo === 'Cerca de 10 minutos' ? 'A Semana 1 leva cerca de 12 minutos. Em dia apertado, faça uma volta.' : 'Os treinos vão de cerca de 12 a 20 minutos ao longo das três semanas.');
+    const t = A.travou || [];
+    if (t.includes('Não saber o que fazer') || t.includes('Começar e parar')) add('#r-tips', 'Abra o dia, siga a lista e marque no calendário. Não precisa montar treino.');
+    if (A.dia === 'Passo a maior parte sentada') add('#r-tips', 'Escolha um horário fixo para sair da cadeira e treinar.');
+    if (A.objetivo === 'Perder peso') add('#r-tips', 'Para perda de peso, some o treino a alimentação, sono e movimento no dia. Resultados variam.');
+    if ((A.sensivel || []).some(v => v !== 'Nenhuma')) $('#r-warn').hidden = false;
+    if (A.altura && A.peso) {
+      const m = A.peso / Math.pow(A.altura / 100, 2), faixa = m < 18.5 ? 'abaixo de 18,5' : m < 25 ? 'entre 18,5 e 24,9' : m < 30 ? 'entre 25 e 29,9' : '30 ou mais';
+      const c = $('#r-imc'); c.hidden = false;
+      c.append(el('h3', '', 'Seu IMC: ' + m.toFixed(1).replace('.', ',')), el('p', '', 'Faixa de referência ' + faixa + '. A Organização Mundial da Saúde usa 18,5 a 24,9 como faixa de peso normal para adultos. O IMC é uma medida geral e não é diagnóstico.'));
+    }
+    $('#full').href = './' + location.search;
+    ev('QuizConcluido');
+    if (window.fbq) fbq('track', 'ViewContent', { content_name: 'Parede 21', currency: 'BRL', value: 67 });
+    $('#r-title').focus({ preventScroll: true });
+  }
+
+  back.onclick = () => { if (i > 0) { clearTimeout(timer); i--; if (S[i].load) i--; render(); } };
+  render();
+})();
+</script>
+</body>
+</html>
